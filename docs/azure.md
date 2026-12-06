@@ -40,6 +40,10 @@ Wdrażana jest wersja z **ostatniego commita**, niezatwierdzone zmiany są pomij
 ./deploy/azure-vm.sh status    # stan maszyny i kontenerów
 ./deploy/azure-vm.sh destroy   # usuwa wszystko z Azure (po zaliczeniu)
 ```
+Skrypt ustawia tańszy dysk (Standard SSD) i **codzienne automatyczne wyłączenie maszyny o 21:00 UTC**,
+na wypadek gdyby ktoś zapomniał zrobić `stop`. Wyłączona maszyna nadal nalicza drobne opłaty za dysk i publiczny IP,
+więc najtaniej jest: `create` + `deploy` tuż przed pokazem, `destroy` zaraz po nim.
+
 Rozmiar `Standard_B2s` (4 GB RAM) to minimum dla Kafki. Włączona przez cały miesiąc zużyłaby
 kilkadziesiąt dolarów kredytu, więc wyłączaj ją, gdy nie jest potrzebna.
 

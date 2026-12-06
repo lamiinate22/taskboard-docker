@@ -20,6 +20,7 @@ VM_SIZE="${VM_SIZE:-Standard_B2s}"   # 2 vCPU, 4 GB RAM – minimum dla Kafki
 VM_IMAGE="Canonical:ubuntu-24_04-lts:server:latest"
 VM_USER="azureuser"
 APP_PORT=8080
+AUTO_SHUTDOWN_UTC="${AUTO_SHUTDOWN_UTC:-2100}"   # codzienne wyłączenie o 21:00 UTC (22:00/23:00 w Polsce)
 REMOTE_DIR="taskboard"
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
@@ -42,11 +43,16 @@ cmd_create() {
     --image "$VM_IMAGE" --size "$VM_SIZE" \
     --admin-username "$VM_USER" --generate-ssh-keys \
     --public-ip-sku Standard \
+    --storage-sku StandardSSD_LRS \
+    --os-disk-delete-option Delete \
     --custom-data "$ROOT_DIR/deploy/cloud-init.yaml" \
     -o none
 
   echo ">> Otwieram port $APP_PORT (tylko frontend; baza i Kafka zostają w sieci Dockera)"
   az vm open-port -g "$RESOURCE_GROUP" -n "$VM_NAME" --port "$APP_PORT" --priority 1010 -o none
+
+  echo ">> Ustawiam automatyczne wyłączanie maszyny o $AUTO_SHUTDOWN_UTC UTC (ochrona przed zapomnieniem)"
+  az vm auto-shutdown -g "$RESOURCE_GROUP" -n "$VM_NAME" --time "$AUTO_SHUTDOWN_UTC" -o none
 
   echo ">> Czekam, aż cloud-init zainstaluje Dockera"
   ssh_vm "cloud-init status --wait" >/dev/null
