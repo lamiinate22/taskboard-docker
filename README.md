@@ -29,4 +29,4 @@ Windows (PowerShell): zamiast `cp` użyj `copy .env.example .env`.
 - 5.0: backend → Kafka → worker → db, dziennik zdarzeń widoczny we froncie
 
 ## Wdrożenie na Azure
-Opcjonalne – instrukcja w [docs/azure.md](docs/azure.md) (maszyna wirtualna z tym samym docker-compose.yml).
+Obrazy w Azure Container Registry, kontenery w Azure Container Instances – instrukcja w [docs/azure.md](docs/azure.md).

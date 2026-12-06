@@ -1,10 +1,12 @@
+# Szablon: obraz nginx podstawia ${ZMIENNE} środowiskowe przy starcie kontenera.
+# Lokalnie (docker compose): backend:5000 + DNS Dockera. W Azure ACI: 127.0.0.1:5000.
 server {
     listen 80;
     root /usr/share/nginx/html;
     index index.html;
 
-    # wbudowany DNS Dockera – nginx odświeża IP backendu po jego restarcie
-    resolver 127.0.0.11 valid=10s;
+    # DNS odświeża IP backendu po jego restarcie (w compose: wbudowany DNS Dockera)
+    resolver ${DNS_RESOLVER} valid=10s;
 
     # przeglądarka zawsze sprawdza, czy pliki się zmieniły (brak starego app.js z cache)
     location / {
@@ -12,7 +14,7 @@ server {
     }
 
     location /api/ {
-        set $backend http://backend:5000;
+        set $backend http://${BACKEND_HOST}:${BACKEND_PORT};
         rewrite ^/api/(.*)$ /$1 break;
         proxy_pass $backend;
         proxy_set_header Host $host;
