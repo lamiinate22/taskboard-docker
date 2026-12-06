@@ -48,13 +48,13 @@ app_db = [
 ]
 
 containers = [
-    container("frontend", image(f"taskboard-frontend:{tag}"), 0.25, 0.25,
+    container("frontend", image(f"taskboard-frontend:{tag}"), 0.25, 0.3,
               # backend pod adresem IP – nginx nie musi nic rozwiązywać przez DNS;
               # resolver (DNS Azure) jest wymagany tylko składniowo przez szablon nginx
               [var("BACKEND_HOST", "127.0.0.1"), var("BACKEND_PORT", 5000), var("DNS_RESOLVER", "168.63.129.16")],
               ports=[80]),
     container("backend", image(f"taskboard-backend:{tag}"), 0.25, 0.5, app_db),
-    container("worker", image(f"taskboard-worker:{tag}"), 0.25, 0.25, app_db),
+    container("worker", image(f"taskboard-worker:{tag}"), 0.25, 0.3, app_db),
     container("db", image(f"taskboard-db:{tag}"), 0.5, 1.0, [
         secret("MYSQL_ROOT_PASSWORD", env["MYSQL_ROOT_PASSWORD"]),
         var("MYSQL_DATABASE", db_name),

@@ -56,7 +56,7 @@ Weryfikacja zawartości rejestru (jak w instrukcji z zajęć):
 ## 4. Koszty (cennik Azure, polandcentral, 12.2026)
 | Zasób | Cena | Kiedy |
 |---|---|---|
-| ACI: 2 vCPU + 3,5 GB | ok. 0,11 USD/h | tylko gdy kontenery działają |
+| ACI: 2 vCPU + 3,6 GB | ok. 0,11 USD/h | tylko gdy kontenery działają |
 | ACR Basic | 0,17 USD/dzień | dopóki rejestr istnieje |
 
 Pokaz (kilka godzin) + usunięcie zaraz po nim: poniżej 1 USD.
