@@ -26,8 +26,12 @@ Wdrożenie robi **jedna osoba z grupy** (na swoim koncie Azure for Students). Po
 ```
 Na końcu skrypt wypisze adres `http://<publiczne-IP>:8080`.
 
-Jeśli `create` zgłosi, że region lub rozmiar maszyny jest niedostępny w subskrypcji studenckiej,
-spróbuj innego regionu: `LOCATION=northeurope ./deploy/azure-vm.sh create`.
+Domyślnie: region **italynorth**, maszyna **Standard_D1ps_v7** (Arm64, 1 vCPU, 4 GB RAM).
+W subskrypcji Azure for Students (stan na 12.2026) dozwolonych jest 5 regionów, ale maszyny z 4 GB RAM
+były dostępne tylko w italynorth. Inny rozmiar/region: `VM_SIZE=... LOCATION=... ./deploy/azure-vm.sh create`
+(maszyna x64 wymaga też `VM_IMAGE=Canonical:ubuntu-24_04-lts:server:latest`).
+
+Pierwsze `deploy` buduje obrazy na 1 vCPU, więc trwa kilka minut dłużej niż lokalnie.
 
 ## 3. Aktualizacja po zmianach w kodzie
 Zatwierdź zmiany (`git commit`) i uruchom ponownie `./deploy/azure-vm.sh deploy`.
@@ -44,8 +48,8 @@ Skrypt ustawia tańszy dysk (Standard SSD) i **codzienne automatyczne wyłączen
 na wypadek gdyby ktoś zapomniał zrobić `stop`. Wyłączona maszyna nadal nalicza drobne opłaty za dysk i publiczny IP,
 więc najtaniej jest: `create` + `deploy` tuż przed pokazem, `destroy` zaraz po nim.
 
-Rozmiar `Standard_B2s` (4 GB RAM) to minimum dla Kafki. Włączona przez cały miesiąc zużyłaby
-kilkadziesiąt dolarów kredytu, więc wyłączaj ją, gdy nie jest potrzebna.
+Cena `Standard_D1ps_v7` w italynorth: ok. 0,064 USD/h (cennik Azure, 12.2026). Kilka godzin na pokaz
+to kilkadziesiąt centów, ale **włączona przez cały miesiąc zużyłaby ok. 46 USD – prawie połowę kredytu studenckiego**.
 
 ## Bezpieczeństwo
 - Hasła do bazy na maszynie są **losowe**, generowane przy pierwszym `deploy` w pliku `~/taskboard/.env`.

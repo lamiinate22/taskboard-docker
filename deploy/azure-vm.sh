@@ -14,10 +14,10 @@
 set -euo pipefail
 
 RESOURCE_GROUP="${RESOURCE_GROUP:-taskboard-rg}"
-LOCATION="${LOCATION:-westeurope}"
+LOCATION="${LOCATION:-italynorth}"   # Azure for Students: jedyny dozwolony region z dostępnymi maszynami
 VM_NAME="${VM_NAME:-taskboard-vm}"
-VM_SIZE="${VM_SIZE:-Standard_B2s}"   # 2 vCPU, 4 GB RAM – minimum dla Kafki
-VM_IMAGE="Canonical:ubuntu-24_04-lts:server:latest"
+VM_SIZE="${VM_SIZE:-Standard_D1ps_v7}"   # Arm64, 1 vCPU, 4 GB RAM – najtańsza dostępna z 4 GB (minimum dla Kafki)
+VM_IMAGE="${VM_IMAGE:-Canonical:ubuntu-24_04-lts:server-arm64:latest}"   # obrazy projektu działają na ARM
 VM_USER="azureuser"
 APP_PORT=8080
 AUTO_SHUTDOWN_UTC="${AUTO_SHUTDOWN_UTC:-2100}"   # codzienne wyłączenie o 21:00 UTC (22:00/23:00 w Polsce)
@@ -44,6 +44,7 @@ cmd_create() {
     --admin-username "$VM_USER" --generate-ssh-keys \
     --public-ip-sku Standard \
     --storage-sku StandardSSD_LRS \
+    --disk-controller-type NVMe \
     --os-disk-delete-option Delete \
     --custom-data "$ROOT_DIR/deploy/cloud-init.yaml" \
     -o none
