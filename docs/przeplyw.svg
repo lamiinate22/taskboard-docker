@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="860" fill="#ffffff"/>
+
+  <!-- tytuł -->
+  <text x="40" y="44" font-size="26" font-weight="700" fill="#111827">TaskBoard – przepływ działania aplikacji</text>
+  <text x="40" y="70" font-size="15" fill="#6b7280">Przykład: użytkownik dodaje nowe zadanie</text>
+
+  <!-- granica sieci -->
+  <rect x="250" y="95" width="910" height="500" rx="16" fill="#f9fafb" stroke="#9ca3af" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="270" y="122" font-size="14" fill="#6b7280">Sieć kontenerów: docker compose (my_network) lokalnie / grupa kontenerów w Azure Container Instances</text>
+
+  <!-- przeglądarka -->
+  <rect x="40" y="260" width="170" height="96" rx="12" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+  <text x="125" y="300" font-size="18" font-weight="700" fill="#111827" text-anchor="middle">Przeglądarka</text>
+  <text x="125" y="324" font-size="13" fill="#4b5563" text-anchor="middle">użytkownik</text>
+
+  <!-- frontend -->
+  <rect x="290" y="260" width="190" height="96" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="385" y="296" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">frontend</text>
+  <text x="385" y="318" font-size="13" fill="#1e40af" text-anchor="middle">nginx + HTML/JS</text>
+  <text x="385" y="338" font-size="13" fill="#1e40af" text-anchor="middle">port 8080 (jedyny publiczny)</text>
+
+  <!-- backend -->
+  <rect x="560" y="260" width="190" height="96" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="655" y="296" font-size="18" font-weight="700" fill="#14532d" text-anchor="middle">backend</text>
+  <text x="655" y="318" font-size="13" fill="#166534" text-anchor="middle">Python Flask</text>
+  <text x="655" y="338" font-size="13" fill="#166534" text-anchor="middle">REST API :5000</text>
+
+  <!-- baza -->
+  <rect x="900" y="150" width="220" height="112" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="1010" y="184" font-size="18" font-weight="700" fill="#7c2d12" text-anchor="middle">db</text>
+  <text x="1010" y="206" font-size="13" fill="#9a3412" text-anchor="middle">MySQL 8.4</text>
+  <text x="1010" y="228" font-size="13" fill="#9a3412" text-anchor="middle">tabele: tasks, event_log</text>
+
+  <!-- kafka -->
+  <rect x="560" y="450" width="190" height="96" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="655" y="486" font-size="18" font-weight="700" fill="#4c1d95" text-anchor="middle">kafka</text>
+  <text x="655" y="508" font-size="13" fill="#5b21b6" text-anchor="middle">broker (KRaft)</text>
+  <text x="655" y="528" font-size="13" fill="#5b21b6" text-anchor="middle">topic: task-events</text>
+
+  <!-- worker -->
+  <rect x="900" y="450" width="220" height="96" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text x="1010" y="486" font-size="18" font-weight="700" fill="#134e4a" text-anchor="middle">worker</text>
+  <text x="1010" y="508" font-size="13" fill="#115e59" text-anchor="middle">Python, konsument Kafki</text>
+  <text x="1010" y="528" font-size="13" fill="#115e59" text-anchor="middle">zapisuje dziennik zdarzeń</text>
+
+  <!-- strzałki: przepływ synchroniczny -->
+  <line x1="210" y1="296" x2="286" y2="296" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <circle cx="248" cy="276" r="13" fill="#111827"/><text x="248" y="281" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+
+  <line x1="480" y1="296" x2="556" y2="296" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <circle cx="518" cy="276" r="13" fill="#111827"/><text x="518" y="281" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+
+  <line x1="750" y1="280" x2="896" y2="215" stroke="#374151" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <circle cx="815" cy="236" r="13" fill="#111827"/><text x="815" y="241" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+
+  <!-- strzałki: przepływ asynchroniczny -->
+  <line x1="655" y1="356" x2="655" y2="446" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <circle cx="680" cy="400" r="13" fill="#7c3aed"/><text x="680" y="405" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+
+  <line x1="750" y1="498" x2="896" y2="498" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+  <circle cx="823" cy="478" r="13" fill="#7c3aed"/><text x="823" y="483" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+
+  <line x1="1010" y1="450" x2="1010" y2="266" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <circle cx="1035" cy="360" r="13" fill="#0d9488"/><text x="1035" y="365" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+
+  <!-- odpowiedź / odświeżenie -->
+  <path d="M385,356 C385,420 125,420 125,360" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="4 5" marker-end="url(#arrow-gray)"/>
+  <circle cx="329" cy="396" r="13" fill="#6b7280"/><text x="329" y="401" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+
+  <!-- legenda -->
+  <text x="40" y="636" font-size="17" font-weight="700" fill="#111827">Kroki</text>
+  <g font-size="14.5" fill="#1f2937">
+    <text x="40" y="664"><tspan font-weight="700">1.</tspan> Użytkownik wpisuje zadanie i klika „Dodaj” – przeglądarka wysyła POST /api/tasks.</text>
+    <text x="40" y="690"><tspan font-weight="700">2.</tspan> nginx przekazuje żądanie /api do backendu (po nazwie usługi w compose, przez 127.0.0.1 w Azure).</text>
+    <text x="40" y="716"><tspan font-weight="700">3.</tspan> Backend zapisuje zadanie w tabeli tasks i od razu odpowiada przeglądarce.</text>
+    <text x="40" y="742"><tspan font-weight="700">4.</tspan> Backend publikuje do Kafki zdarzenie TASK_CREATED (także TASK_TOGGLED, TASK_DELETED).</text>
+    <text x="40" y="768"><tspan font-weight="700">5.</tspan> Worker odbiera zdarzenie z topicu task-events – asynchronicznie, niezależnie od backendu.</text>
+    <text x="40" y="794"><tspan font-weight="700">6.</tspan> Worker zapisuje zdarzenie w tabeli event_log.</text>
+    <text x="40" y="820"><tspan font-weight="700">7.</tspan> Frontend odświeża listę zadań i „Dziennik zdarzeń” (GET /api/tasks, GET /api/events).</text>
+  </g>
+
+  <!-- oznaczenia linii -->
+  <g font-size="13" fill="#4b5563">
+    <line x1="880" y1="636" x2="920" y2="636" stroke="#374151" stroke-width="2.5"/><text x="930" y="641">żądanie synchroniczne</text>
+    <line x1="880" y1="662" x2="920" y2="662" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="7 5"/><text x="930" y="667">komunikacja asynchroniczna</text>
+    <line x1="880" y1="688" x2="920" y2="688" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="4 5"/><text x="930" y="693">odpowiedź / odświeżenie</text>
+  </g>
+</svg>

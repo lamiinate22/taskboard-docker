@@ -2,10 +2,7 @@
 
 Lista zadań z dziennikiem zdarzeń. Kontenery: `frontend` (nginx), `backend` (Flask), `db` (MySQL 8.4 LTS), `kafka` (KRaft), `worker` (konsument Kafki).
 
-```
-przeglądarka → frontend :8080 → /api → backend → db
-                                   └→ kafka (task-events) → worker → db.event_log
-```
+![Przepływ działania aplikacji](docs/przeplyw.png)
 
 ## Wymagania
 - Docker Desktop (Windows: z WSL2, wirtualizacja włączona w BIOS-ie; macOS: Intel lub Apple Silicon; Linux: Docker Engine + Compose)
