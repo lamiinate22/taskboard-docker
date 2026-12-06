@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskBoard</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>TaskBoard</h1>
+      <span id="status" class="status">łączenie…</span>
+    </header>
+
+    <section class="card">
+      <form id="form">
+        <input id="title" placeholder="Co jest do zrobienia?" maxlength="255" autocomplete="off" required>
+        <button type="submit">Dodaj</button>
+      </form>
+      <p id="error" class="error" hidden></p>
+      <ul id="tasks" class="tasks"></ul>
+      <p id="summary" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>Dziennik zdarzeń</h2>
+      <p class="muted">backend → Kafka → worker → baza danych</p>
+      <ul id="events" class="events"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
