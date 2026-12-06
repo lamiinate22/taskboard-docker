@@ -70,3 +70,19 @@ germanywestcentral, italynorth, switzerlandnorth, norwayeast. Inny region: `LOCA
 ## Bezpieczeństwo
 - Z internetu dostępny jest tylko port 80 (frontend). Backend, MySQL i Kafka nie są wystawione.
 - Hasła do bazy i rejestru nie trafiają do repozytorium: powstają podczas `up` w pliku tymczasowym, który jest od razu usuwany.
+
+## Znane problemy (z pierwszych wdrożeń, 12.2026)
+| Objaw | Przyczyna | Rozwiązanie |
+|---|---|---|
+| `RequestDisallowedByPolicy` przy tworzeniu zasobów | Azure for Students pozwala tylko na kilka regionów | sprawdź dozwolone: `az policy assignment list --query "[].parameters.listOfAllowedLocations.value" -o tsv`, potem `LOCATION=<region> ./deploy/azure-aci.sh ...` |
+| `MissingSubscriptionRegistration` | usługi ACR/ACI nie są włączone na nowym koncie | `setup` rejestruje je sam; ręcznie: `az provider register -n Microsoft.ContainerInstance --wait` |
+| `MemoryRequirementNotTimesOfOneTenthGB` | ACI przyjmuje pamięć tylko w krokach co 0,1 GB | w `deploy/aci_template.py` używaj np. 0.3, nie 0.25 |
+| strona nie działa zaraz po `up`/`start` | Kafka i MySQL startują 1–2 min; backend w tym czasie ponawia połączenie | odczekaj, sprawdź `status` i `logs backend` |
+| Chrome pokazuje błąd połączenia | Chrome przekierowuje na `https://`, a ACI udostępnia tylko HTTP (port 80) | wpisz adres z `http://`, kliknij „Kontynuuj do witryny” albo użyj Safari |
+| `exec format error` w logach kontenera | obraz zbudowany dla ARM (Mac Apple Silicon) | obrazy buduje tylko `push` (`--platform linux/amd64`), nie wypychaj ich ręcznie |
+| `unauthorized` przy `push` | wygasło logowanie Dockera do rejestru | `az acr login --name <nazwa-rejestru>` i ponów `push` |
+
+### Dlaczego nie maszyna wirtualna
+Na subskrypcji Azure for Students (Uniwersytet VIZJA) nie dało się utworzyć żadnej maszyny wirtualnej:
+dostępne rozmiary miały limit rdzeni 0, a rodziny z limitem były zablokowane. ACI ma osobny limit (6 rdzeni na region),
+który wystarcza. Wniosek o zwiększenie limitu VM: portal Azure → Quotas → Compute.

@@ -33,6 +33,14 @@ DNS_LABEL="${DNS_LABEL:-taskboard-${SUFFIX}}"
 REGISTRY="${ACR_NAME}.azurecr.io"
 
 cmd_setup() {
+  # Na nowej subskrypcji usługi ACR i ACI są wyłączone – rejestracja jest darmowa i jednorazowa.
+  for provider in Microsoft.ContainerRegistry Microsoft.ContainerInstance; do
+    if [ "$(az provider show -n "$provider" --query registrationState -o tsv)" != "Registered" ]; then
+      echo ">> Rejestruję usługę $provider w subskrypcji (jednorazowo, ok. 1–2 min)"
+      az provider register -n "$provider" --wait
+    fi
+  done
+
   echo ">> Grupa zasobów $RESOURCE_GROUP ($LOCATION)"
   az group create -n "$RESOURCE_GROUP" -l "$LOCATION" -o none
   echo ">> Rejestr ACR $REGISTRY (SKU Basic)"

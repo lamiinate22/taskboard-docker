@@ -28,5 +28,41 @@ Windows (PowerShell): zamiast `cp` użyj `copy .env.example .env`.
 - 4.5: backend ↔ db (MySQL, init.sql, wolumen)
 - 5.0: backend → Kafka → worker → db, dziennik zdarzeń widoczny we froncie
 
-## Wdrożenie na Azure
-Obrazy w Azure Container Registry, kontenery w Azure Container Instances – instrukcja w [docs/azure.md](docs/azure.md).
+## Azure – ściąga
+Obrazy leżą w **Azure Container Registry (ACR)**, a wszystkie 5 kontenerów działa jako jedna grupa
+w **Azure Container Instances (ACI)** – odpowiednik `docker-compose.yml` w chmurze.
+Szczegóły i znane problemy: [docs/azure.md](docs/azure.md). Scenariusz pokazu na zajęciach: [docs/prezentacja.md](docs/prezentacja.md).
+
+**Wymagania:** konto Azure for Students, Azure CLI (`brew install azure-cli` / `winget install Microsoft.AzureCLI`),
+`az login`, uruchomiony Docker Desktop. Skrypt jest w bashu – na Windowsie uruchamiaj go w WSL lub Git Bash.
+
+### Co uruchomić
+| Sytuacja | Komendy | Czas |
+|---|---|---|
+| pierwszy raz / po `destroy` | `./deploy/azure-aci.sh setup` → `push` → `up` | ok. 10 min |
+| rejestr istnieje, kontenery zatrzymane | `./deploy/azure-aci.sh start` | ok. 2 min |
+| zmiany w kodzie | `push`, potem `down` i `up` | ok. 5 min |
+| sprawdzenie | `status`, `logs worker` (lub `backend`, `kafka`, `db`, `frontend`) | – |
+| pauza (np. po zajęciach) | `./deploy/azure-aci.sh stop` | – |
+| koniec, usunięcie wszystkiego | `echo tak \| ./deploy/azure-aci.sh destroy` | ok. 2 min |
+
+Po `up`/`start` Kafka i MySQL potrzebują jeszcze **1–2 minut**, zanim strona zacznie działać.
+Adres: `http://taskboard-<6 znaków ID subskrypcji>.polandcentral.azurecontainer.io` (wypisuje go `up` i `status`).
+Otwieraj go z **`http://`** – Chrome potrafi przekierować na `https://`, którego ACI nie obsługuje
+(wtedy „Kontynuuj do witryny” albo Safari).
+
+### Koszty (cennik Azure, polandcentral, 12.2026)
+| Stan | Co nalicza | Koszt |
+|---|---|---|
+| kontenery działają | ACI (2 vCPU + 3,6 GB) + rejestr | ok. 0,11 USD/h + 0,17 USD/dzień |
+| po `stop` | tylko rejestr ACR Basic | 0,17 USD/dzień (ok. 5 USD/mies.) |
+| po `destroy` | nic | 0 |
+
+Pokaz na zajęciach (kilka godzin) + `destroy` zaraz po nim: **poniżej 1 USD**.
+Jeśli do kolejnego pokazu zostało kilka tygodni, taniej jest `destroy` niż `stop`.
+Kredyt Azure for Students nie jest powiązany z kartą – po jego wyczerpaniu subskrypcja się wyłącza, nic nie dopłacasz.
+
+### Ważne
+- **Strona nie wyłącza się sama.** Po zajęciach zawsze `stop` albo `destroy`.
+- **Po `stop`/`start` baza startuje od nowa** z danymi z `db/init.sql` – zadania dodane w Azure znikają (dane demo).
+- Wdrożenie z konta innej osoby tworzy osobny rejestr i inny adres strony (nazwy zależą od ID subskrypcji).
