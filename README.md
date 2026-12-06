@@ -27,3 +27,6 @@ Windows (PowerShell): zamiast `cp` użyj `copy .env.example .env`.
 - 4.0: frontend ↔ backend w sieci `my_network`
 - 4.5: backend ↔ db (MySQL, init.sql, wolumen)
 - 5.0: backend → Kafka → worker → db, dziennik zdarzeń widoczny we froncie
+
+## Wdrożenie na Azure
+Opcjonalne – instrukcja w [docs/azure.md](docs/azure.md) (maszyna wirtualna z tym samym docker-compose.yml).
