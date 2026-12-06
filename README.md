@@ -31,7 +31,9 @@ Windows (PowerShell): zamiast `cp` użyj `copy .env.example .env`.
 ## Azure – ściąga
 Obrazy leżą w **Azure Container Registry (ACR)**, a wszystkie 5 kontenerów działa jako jedna grupa
 w **Azure Container Instances (ACI)** – odpowiednik `docker-compose.yml` w chmurze.
-Szczegóły i znane problemy: [docs/azure.md](docs/azure.md). Scenariusz pokazu na zajęciach: [docs/prezentacja.md](docs/prezentacja.md).
+Szczegóły i znane problemy: [docs/azure.md](docs/azure.md).
+**Przed zajęciami:** lista kroków i scenariusz pokazu w [docs/prezentacja.md](docs/prezentacja.md).
+Domyślnie w Azure nic nie jest uruchomione (zero kosztów) – przed pokazem trzeba zrobić `setup` → `push` → `up`.
 
 **Wymagania:** konto Azure for Students, Azure CLI (`brew install azure-cli` / `winget install Microsoft.AzureCLI`),
 `az login`, uruchomiony Docker Desktop. Skrypt jest w bashu – na Windowsie uruchamiaj go w WSL lub Git Bash.

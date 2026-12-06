@@ -1,8 +1,29 @@
 # TaskBoard – jak to działa i jak to zaprezentować
 
-## Stan Azure przed lekcją
-- `./deploy/azure-aci.sh stop` – pauza: kontenery w ACI nic nie kosztują, rejestr z obrazami zostaje (0,17 USD/dzień), na lekcji wystarczy `./deploy/azure-aci.sh start` (ok. 2 min).
-- Jeśli lekcja jest za kilka tygodni, taniej: `echo tak | ./deploy/azure-aci.sh destroy`, a przed lekcją pełne `setup` + `push` + `up` (ok. 10 min).
+## Przed zajęciami (zacznij ok. 20 minut wcześniej)
+Domyślnie w Azure **nic nie istnieje** (po `destroy` – zero kosztów), więc trzeba postawić całość od nowa.
+
+1. Uruchom **Docker Desktop** i poczekaj, aż wystartuje.
+2. W katalogu projektu pobierz najnowszą wersję: `git pull`.
+3. Wersja lokalna:
+   ```
+   docker compose up --build -d
+   ```
+4. Wersja w Azure (osoba z kontem Azure, ok. 10 min):
+   ```
+   az login                         # jeśli sesja wygasła
+   ./deploy/azure-aci.sh setup
+   ./deploy/azure-aci.sh push
+   ./deploy/azure-aci.sh up         # wypisze adres strony
+   ```
+5. Odczekaj **2 minuty** (start Kafki i MySQL), potem sprawdź:
+   - lokalnie: `docker compose ps` – 5 kontenerów `Up`, strona http://localhost:8080 pokazuje zieloną kropkę „backend działa”,
+   - Azure: `./deploy/azure-aci.sh status` – 5 kontenerów `Running`, strona `http://taskboard-…azurecontainer.io` działa (otwieraj z `http://`).
+6. Otwórz z góry terminale do kroków 3–4 scenariusza poniżej.
+
+Jeśli kontenery w Azure są tylko zatrzymane (`stop`, rejestr istnieje), zamiast kroku 4 wystarczy `./deploy/azure-aci.sh start`.
+
+**Po zajęciach:** `echo tak | ./deploy/azure-aci.sh destroy` – inaczej strona nalicza koszty (ok. 0,11 USD/h + 0,17 USD/dzień).
 
 ## Jak to działa
 ```
@@ -19,7 +40,7 @@ przeglądarka → frontend (nginx) → backend (Flask) → db (MySQL)
 **Lokalnie** wszystko uruchamia `docker-compose.yml`, a kontenery łączą się po nazwach (`db`, `kafka`, `backend`). **W Azure** te same obrazy leżą w Azure Container Registry, a uruchamia je Azure Container Instances.
 
 ## Scenariusz pokazu (ok. 10 minut)
-Przed lekcją uruchom `docker compose up --build -d` i, jeśli pokazujesz Azure, `./deploy/azure-aci.sh start`. Kafka potrzebuje ok. 2 minut, żeby wystartować.
+Zakłada, że wykonane są kroki z sekcji „Przed zajęciami”.
 
 ### Krok 1. Kontenery działają (ocena 3.0)
 ```
