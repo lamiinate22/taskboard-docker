@@ -4,6 +4,8 @@ Lista zadań z dziennikiem zdarzeń. Kontenery: `frontend` (nginx), `backend` (F
 
 ![Przepływ działania aplikacji](docs/przeplyw.png)
 
+**Dla zespołu:** jak to działa, co jest w repo i pytania na obronę – [docs/dla-zespolu.md](docs/dla-zespolu.md).
+
 ## Wymagania
 - Docker Desktop (Windows: z WSL2, wirtualizacja włączona w BIOS-ie; macOS: Intel lub Apple Silicon; Linux: Docker Engine + Compose)
 - ok. 4 GB RAM przydzielone Dockerowi (Kafka) – Docker Desktop → Settings → Resources
